@@ -11,11 +11,7 @@ apps-install() {
     425424353  # The Unarchiver
     497799835  # Xcode
     1502839586 # Hand Mirror
-    6502835663 # Proton Pass for Safari
-  )
-
-  local formula_apps=(
-    proton-pass-cli
+    1569813296 # 1Password for Safari
   )
 
   local cask_apps=(
@@ -39,13 +35,14 @@ apps-install() {
     spotify
 
     # Everything else
+    1password
+    1password-cli
     bambu-studio
     firefox
     firefox-developer-edition
     google-chrome
     imageoptim
     mole-app
-    proton-pass
     protonvpn
     raycast
     signal
@@ -62,11 +59,6 @@ apps-install() {
     mas install "$app"
   done
 
-  echo -ne "\n  ⏬ Installing Homebrew formulas\n"
-  for app in "${formula_apps[@]}"; do
-    brew install "$app"
-  done
-
   echo -ne "\n  ⏬ Installing Cask apps\n"
   for app in "${cask_apps[@]}"; do
     brew install "$app"
@@ -76,7 +68,7 @@ apps-install() {
 }
 
 : '
-  Install the Proton Pass browser extension in Chrome, Firefox and Firefox Developer Edition.
+  Install the 1Password browser extension in Chrome, Firefox and Firefox Developer Edition.
   Safari gets it through its Mac App Store app (see mas_apps above).
 
   Chrome picks up the External Extensions file on its next launch and asks once to enable it.
@@ -84,9 +76,9 @@ apps-install() {
   extension on its next launch. Both writes replace what is there, so re-running is safe.
 '
 browser-extensions-install() {
-  local chrome_extension_id="ghmbeldphafepmbegfdlkpapadhbakde" # Proton Pass
+  local chrome_extension_id="aeblfdkhhhdcdjpifhhbdiojplfjncoa" # 1Password
   local chrome_extensions_dir="$HOME/Library/Application Support/Google/Chrome/External Extensions"
-  local firefox_extension_url="https://addons.mozilla.org/firefox/downloads/latest/proton-pass/latest.xpi"
+  local firefox_extension_url="https://addons.mozilla.org/firefox/downloads/latest/1password-x-password-manager/latest.xpi"
   local firefox_domains=(
     org.mozilla.firefox
     org.mozilla.firefoxdeveloperedition
